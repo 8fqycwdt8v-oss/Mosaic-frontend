@@ -16,7 +16,8 @@ EXPERT_ADAPTERS_DIR = os.path.join(CHECKPOINTS_DIR, "expert_adapters")
 # ----- Model Parameters -----
 FP_SIZE = 1024
 INPUT_DIM = FP_SIZE * 3 * 2  # (RDKit + Morgan) * 3 (reactant, diff, product) = 6144
-NUM_CLASSES = 2498  # Number of Voronoi expert domains
+NUM_CLASSES = 2285  # Number of named reaction classes (KMN output dim)
+FAISS_NPROBE = 5  # Number of cells to probe during FAISS search
 
 # ----- LLM Configuration -----
 BASE_MODEL_NAME = "unsloth/Meta-Llama-3.1-8B-Instruct"
@@ -30,27 +31,11 @@ DEFAULT_BEAM_GROUPS = 2
 DEFAULT_RETURN_SEQUENCES = 20
 DEFAULT_DIVERSITY_PENALTY = 0.1
 
-# ----- Prompt Template -----
-PROMPT_TEMPLATE = """You are a helpful chemistry expert assistant.
-
-Given the following chemical reaction:
-Reactants: {reactants}
-Products: {products}
-
-Predict the complete reaction conditions including:
-1. Reaction SMARTS
-2. Reagents (SMILES)
-3. Solvent (SMILES)
-4. Product Name
-5. Reactant Name
-6. Solvent Name
-7. Reaction Procedure
-8. Reaction Name and Classification
-9. Yield and Characterization"""
-
-INSTRUCTION_TEMPLATE = """Product (SMILES): {product}
+# ----- Prompt Template (matches the training format) -----
+INSTRUCTION_TEMPLATE = """### Input:
+Product (SMILES): {product}
 Reactant (SMILES): {reactant}
-"""
+Reaction SMARTS: """
 
 RESPONSE_FIELDS = [
     "Reagents (SMILES)",

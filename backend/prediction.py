@@ -33,6 +33,7 @@ from config import (
     DEFAULT_RETURN_SEQUENCES,
     EXPERT_ADAPTERS_DIR,
     FAISS_INDEX_PATH,
+    FAISS_NPROBE,
     FP_SIZE,
     HF_HOME_PATH,
     INSTRUCTION_TEMPLATE,
@@ -113,6 +114,7 @@ class MosaicPredictor:
             KERNEL_METRIC_CHECKPOINT, device=self.device,
         )
         self._faiss_index = faiss.read_index(FAISS_INDEX_PATH)
+        self._faiss_index.nprobe = FAISS_NPROBE
 
         if os.path.exists(REACTION_DB_PATH):
             self._reaction_db = pd.read_pickle(REACTION_DB_PATH)
